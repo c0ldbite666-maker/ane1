@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Для Аня 💖</title>
+
+<style>
+:root{
+  --bg1:#ff758c;
+  --bg2:#ff7eb3;
+  --text:#ffffff;
+  --glass:rgba(255,255,255,0.2);
+}
+
+body{
+  margin:0;
+  font-family:'Segoe UI',sans-serif;
+  background:linear-gradient(-45deg,var(--bg1),var(--bg2),#fad0c4,#ff9a9e);
+  background-size:400% 400%;
+  animation:gradient 12s ease infinite;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  height:100vh;
+  overflow:hidden;
+  color:var(--text);
+  text-align:center;
+  transition:0.5s;
+}
+
+body.dark{
+  --bg1:#1e1e2f;
+  --bg2:#3a3a5f;
+  --text:#f5f5f5;
+  --glass:rgba(0,0,0,0.4);
+}
+
+@keyframes gradient{
+  0%{background-position:0% 50%}
+  50%{background-position:100% 50%}
+  100%{background-position:0% 50%}
+}
+
+.box{
+  background:var(--glass);
+  backdrop-filter:blur(15px);
+  padding:25px;
+  border-radius:25px;
+  width:90%;
+  max-width:380px;
+  box-shadow:0 15px 40px rgba(0,0,0,0.3);
+  animation:fade 1s ease;
+  position:relative;
+}
+
+@keyframes fade{
+  from{opacity:0;transform:scale(0.9)}
+  to{opacity:1;transform:scale(1)}
+}
+
+button{
+  padding:12px 20px;
+  margin:8px;
+  border:none;
+  border-radius:15px;
+  cursor:pointer;
+  font-size:16px;
+  transition:0.3s;
+}
+
+.yes{background:#ff2e63;color:white;}
+.no{background:white;color:#ff2e63;position:absolute;}
+
+button:hover{transform:scale(1.1);}
+.hidden{display:none;}
+
+img{
+  width:100%;
+  border-radius:20px;
+  margin-top:15px;
+  box-shadow:0 10px 25px rgba(0,0,0,0.3);
+}
+
+.photoEffect{
+  animation:photoShow 1s ease forwards;
+}
+
+@keyframes photoShow{
+  0%{opacity:0; transform:scale(0.7);}
+  60%{transform:scale(1.05);}
+  100%{opacity:1; transform:scale(1);}
+}
+
+.toggle{
+  position:absolute;
+  top:10px;
+  right:15px;
+  cursor:pointer;
+  font-size:14px;
+  opacity:0.8;
+}
+
+/* сердечки */
+.heart{
+  position:absolute;
+  font-size:20px;
+  animation:float 5s linear infinite;
+}
+
+@keyframes float{
+  0%{transform:translateY(100vh) scale(0.5);opacity:1}
+  100%{transform:translateY(-10vh) scale(1.2);opacity:0}
+}
+</style>
+</head>
+
+<body>
+
+<div class="box" id="start">
+<div class="toggle" onclick="toggleMode()">🌙 Ночной режим</div>
+<h2 id="question"></h2>
+<button class="yes" onclick="showGift()">Хочу 💕</button>
+<button class="no" id="noBtn">Неа</button>
+</div>
+
+<div class="box hidden" id="gift">
+<h2 id="title"></h2>
+<p>Ты — самое прекрасное, что есть в моей жизни 💖</p>
+
+<h3 id="proposal"></h3>
+<button class="yes" onclick="accept()">Да </button>
+<button class="yes" onclick="accept()">Конечно да </button>
+
+<div id="photoContainer"></div>
+</div>
+
+<script>
+const name="Аня";
+const yourPhoto="foto.jpg"; // ← замените на своё фото
+const finalText="Будешь моей женой?";
+
+document.getElementById("question").innerText=
+name+", хочешь посмотреть мой подарок? 💝";
+
+document.getElementById("title").innerText=
+"Люблю тебя, "+name+" ❤️";
+
+document.getElementById("proposal").innerText=finalText;
+
+function showGift(){
+  document.getElementById("start").classList.add("hidden");
+  document.getElementById("gift").classList.remove("hidden");
+  createHearts();
+}
+
+const noBtn=document.getElementById("noBtn");
+function moveButton(){
+  const x=Math.random()*200-100;
+  const y=Math.random()*200-100;
+  noBtn.style.transform=`translate(${x}px,${y}px)`;
+}
+noBtn.addEventListener("mouseover",moveButton);
+noBtn.addEventListener("touchstart",moveButton);
+
+function createHearts(){
+  setInterval(()=>{
+    const heart=document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerText="💖";
+    heart.style.left=Math.random()*100+"vw";
+    document.body.appendChild(heart);
+    setTimeout(()=>heart.remove(),5000);
+  },300);
+}
+
+function accept(){
+  const container=document.getElementById("photoContainer");
+  container.innerHTML=`<img src="${yourPhoto}" class="photoEffect">`;
+  createHearts();
+}
+
+function toggleMode(){
+  document.body.classList.toggle("dark");
+}
+</script>
+
+</body>
+</html>
+
